@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesan Indah Cafe Pangkalan</title>
+<link rel="icon" href="images/logo.png">
+<meta name="claude:search" content="Aplikasi pemesanan menu kafe untuk ponsel, dengan logo kafe di bagian atas. Pelanggan memilih makanan dan minuman, mengisi nomor meja, lalu mengirim pesanan lewat WhatsApp. Tampilan merah marun dengan daftar menu per kategori dan keranjang di bawah layar, mirip aplikasi pesan antar makanan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170a0d);--ink:light-dark(#2a1216,#f7e9eb);--mut:light-dark(#7d6266,#c7a9ae);
+--mar:#7a1424;--mar2:light-dark(#f8e8ea,#2c1418);--line:light-dark(#eedadd,#3a1d22);--card:light-dark(#fff,#21100f);
+--acc:light-dark(#7a1424,#ff8a9a);--wa:#1faa59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f2b8c0;outline-offset:2px}
+header{background:var(--mar);color:#fff;padding:22px 16px 18px}
+header .in,main,.nav .in{max-width:760px;margin:0 auto}
+h1{font:400 34px/1.05 "DM Serif Display",serif;margin:0}
+header .brand{display:flex;align-items:center;gap:14px}
+header .logo{width:120px;height:auto;flex:none;filter:drop-shadow(0 2px 6px #0004)}
+@media(max-width:420px){header .brand{flex-direction:column;align-items:flex-start;gap:8px}header .logo{width:150px}}
+header p{margin:6px 0 0;opacity:.85;font-size:14px}
+.search{margin-top:14px;width:100%;height:46px;border-radius:12px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#2a1216}
+.nav{position:sticky;top:0;z-index:5;background:var(--mar);border-top:1px solid #ffffff22}
+.nav .in{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:#ffffff1f;white-space:nowrap}
+.nav a.on{background:#fff;color:var(--mar)}
+main{padding:0 16px}
+section{scroll-margin-top:64px}
+h2{font:400 26px/1.1 "DM Serif Display",serif;color:var(--acc);margin:28px 0 4px}
+.it{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 14px}
+.it .ops{grid-column:1/-1}
+.ph{width:96px;height:96px;border-radius:14px;overflow:hidden;background:var(--mar2);display:grid;place-items:center;color:var(--acc)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:40px;height:40px;opacity:.55}
+@media(min-width:560px){.it{grid-template-columns:120px minmax(0,1fr)}.ph{width:120px;height:120px}.it .ops{grid-column:2}}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.nm{font-weight:700}
+.pr{font-weight:700;white-space:nowrap;color:var(--acc)}
+.ds{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.op{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.op.has{border-color:var(--acc)}
+.op .add{min-height:44px;padding:6px 12px;border:0;background:none;text-align:left;font-size:14px;line-height:1.2}
+.op .add b{display:block;font-size:13px;color:var(--acc)}
+.q{display:flex;align-items:center}
+.q button{width:40px;height:44px;border:0;background:var(--mar2);font-size:20px;font-weight:700;color:var(--acc)}
+.q span{min-width:28px;text-align:center;font-weight:700}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar button{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:728px;margin:0 auto;height:56px;border:0;border-radius:14px;background:var(--mar);color:#fff;padding:0 18px;font-weight:700;font-size:16px}
+.bar button:disabled{opacity:.45;cursor:default}
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.open{display:block}
+.sheet .bg{position:absolute;inset:0;background:#0008}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.sheet h3{font:400 26px/1.1 "DM Serif Display",serif;margin:0;color:var(--acc)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--mar2);font-size:22px;color:var(--acc)}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .t{flex:1}
+.ci .t small{display:block;color:var(--mut)}
+.ci .q{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding:14px 0}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+label i{font-weight:400;color:var(--mut);font-style:normal}
+.f{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--card)}
+.f.err{border-color:#d33}
+.msg{color:#d33;font-size:14px;min-height:20px;margin-top:4px}
+.go{display:flex;justify-content:center;align-items:center;gap:10px;height:56px;margin-top:10px;border-radius:14px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.go svg{width:24px;height:24px}
+.sub{display:flex;gap:8px;margin-top:10px}
+.sub button{flex:1;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font-size:14px;font-weight:600}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:32px 16px 8px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="brand"><img class="logo" src="images/logo.png" alt="Logo Indah Cafe" width="400" height="196"><div>
+<h1>Indah Cafe Pangkalan</h1>
+<p>Pilih menu, isi nomor meja, lalu kirim pesanan lewat WhatsApp.</p></div></div>
+<input id="cari" class="search" type="search" placeholder="Cari menu, misal: nasi goreng" aria-label="Cari menu">
+</div></header>
+<nav class="nav" aria-label="Kategori"><div class="in" id="nav"></div></nav>
+<main id="menu"></main>
+<footer>@indahcafepkl · “Secangkir rasa, sejuta cerita”</footer>
+
+<div class="bar"><button id="buka" disabled><span id="jml">Keranjang kosong</span><span id="ttl"></span></button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sjudul">
+<div class="bg" id="tutupBg"></div>
+<div class="pn">
+<div class="hd"><h3 id="sjudul">Pesanan kamu</h3><button class="x" id="tutup" aria-label="Tutup">×</button></div>
+<div id="items"></div>
+<div class="tot"><span>Total</span><span id="total"></span></div>
+<label for="meja">Nomor meja</label>
+<input id="meja" class="f" inputmode="numeric" placeholder="Contoh: 5" autocomplete="off">
+<label for="nama">Nama <i>(opsional)</i></label>
+<input id="nama" class="f" placeholder="Nama kamu" autocomplete="given-name">
+<label for="cat">Catatan <i>(opsional)</i></label>
+<textarea id="cat" class="f" rows="2" placeholder="Misal: tidak pedas, es sedikit"></textarea>
+<div class="msg" id="msg"></div>
+<a class="go" id="kirim" href="#" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+Pesan via WhatsApp</a>
+<div class="sub"><button id="salin">Salin teks pesanan</button><button id="kosong">Kosongkan</button></div>
+<p class="note">Tombol di atas membuka WhatsApp dengan pesanan sudah terisi. Tinggal tekan kirim di WhatsApp.</p>
+</div></div>
+
+<script>
+{
+/* ====== PENGATURAN ======
+   Ganti nomor WhatsApp kafe di sini.
+   Format internasional tanpa + dan tanpa 0 di depan: 0821... menjadi 62821...
+   Nomor di bawah diambil dari sampul buku menu (0821 7485 8669). */
+const NOMOR_WA = "6282174858669";
+const NAMA_CAFE = "Indah Cafe Pangkalan";
+
+/* Foto menu: taruh file .jpg di folder images/ dengan nama sesuai nama menu,
+   huruf kecil, spasi dan tanda baca diganti tanda minus.
+   Contoh: "Teh Tarik" -> images/teh-tarik.jpg
+   Kalau file belum ada, otomatis tampil gambar pengganti. Daftar nama file ada di README.md. */
+const FOLDER_FOTO = "images/";
+
+/* Data menu dari buku menu. Format: [nama, deskripsi, [[pilihan, harga], ...]] */
+const P = (h, i) => [["Panas", h], ["Es", i]];
+const MENU = [
+ ["Nasi Goreng", [
+  ["Nasi Goreng", "Bumbu khas yang gurih dan wangi.", [["Seafood",20000],["Petai",20000],["Ayam Sayur",20000]]],
+  ["Nasi Goreng Hijau", "Cabai hijau segar, gurih, pedas, dan aromatik.", [["",18000]]],
+  ["Nasi Goreng Spesial", "Dengan ayam empuk dan bumbu kaya rasa.", [["",27000]]],
+  ["Nasi Goreng Merah", "Bumbu spesial, gurih, pedas, kaya rasa.", [["",15000]]],
+  ["MieNas", "Mie goreng dan nasi goreng jadi satu.", [["",18000]]]]],
+ ["Mie Series", [
+  ["Goreng", "Bakmie, bihun, atau kwetiau dengan bumbu gurih khas.", [["Bakmie",20000],["Bihun",20000],["Kwetiau",20000]]],
+  ["Mie Tek Tek", "Gurih khas dengan cita rasa hangat.", [["",18000]]],
+  ["Mie", "Mie goreng atau mie rebus dengan bumbu gurih.", [["Goreng",15000],["Rebus",15000]]],
+  ["Mie Rebus Rame", "Dengan telur, cabai merah, dan aneka bakso ikan.", [["",20000]]],
+  ["Tom Yum Seafood", "Sup khas Thailand, kuah asam pedas segar.", [["",25000]]]]],
+ ["Comfort Rice", [
+  ["Ayam Penyet", "Dengan tahu, tempe, dan sambal terasi.", [["",20000]]],
+  ["Nasi Sop Daging", "Sop daging berkuah gurih hangat.", [["",25000]]],
+  ["Chicken Katsu", "Renyah, dengan nasi dan kentang.", [["",25000]]],
+  ["Chicken Pop Saus Padang", "Gurih pedas khas Padang.", [["+ Nasi & Kentang",25000],["+ Mie Goreng",25000]]]]],
+ ["Asian & Western", [
+  ["Spaghetti Carbonara", "Saus krim lembut, gurih.", [["",20000]]],
+  ["Spaghetti Goreng", "Gurih khas, tekstur kenyal.", [["",20000]]],
+  ["Spaghetti Bolognese", "Saus daging khas Italia.", [["",20000]]],
+  ["Pangsit Goreng", "Pangsit ditumis bumbu gurih.", [["",20000]]],
+  ["Macaroni Goreng", "Macaroni ditumis bumbu gurih.", [["",20000]]]]],
+ ["Snack Favorit", [
+  ["Kebab Durian", "Isian durian lembut dan creamy.", [["",15000]]],
+  ["Martabak Mie", "Mie berbumbu berbalut telur.", [["",17000]]],
+  ["Pisang Crispy", "Topping meses, susu coklat, dan keju.", [["",15000]]],
+  ["Ice Cream", "Topping keju, Astor, Oreo, meses, crispy ball.", [["",15000]]],
+  ["Cireng", "Renyah di luar, kenyal di dalam, dengan sambal.", [["",15000]]]]],
+ ["Snack Gurih", [
+  ["Snack Campur", "Bakso, sosis, dan nugget.", [["",25000]]],
+  ["Tempe Mendoan", "Gurih, nikmat disantap hangat.", [["",15000]]],
+  ["Ubi Goreng", "Renyah di luar, manis alami.", [["",15000]]],
+  ["Kentang Goreng", "Renyah di luar, lembut di dalam.", [["",15000]]],
+  ["Goreng", "Sosis, nugget, atau bakso goreng.", [["Sosis",10000],["Nugget",10000],["Bakso",10000]]]]],
+ ["Signature Drink", [
+  ["Ice Mojito", "Mint, jeruk nipis, dan soda yang menyegarkan.", [["Original",18000],["Strawberry",18000],["Orange",18000],["Melon",18000]]],
+  ["Cappucino Special", "Dengan es krim, Oreo, keju, Astor, crispy ball.", [["",17000]]],
+  ["Rainbow Juice", "Sirsak, mangga, dan buah naga.", [["",20000]]],
+  ["Leci Tea", "Teh segar dengan manis khas leci.", [["",17000]]],
+  ["Teh Jahe", "Hangat, sedikit pedas, menyegarkan.", [["",15000]]]]],
+ ["Kopi", [
+  ["Arabika Aceh", "", P(15000,18000)],
+  ["Arabika Sidikalang", "", P(15000,18000)],
+  ["Robusta Aceh", "", P(15000,18000)],
+  ["Robusta Bali", "", P(15000,18000)],
+  ["Robusta Sidikalang", "", P(15000,18000)],
+  ["Vietnam Drip", "", P(18000,18000)],
+  ["Ice Beer Coffee", "", [["",18000]]],
+  ["Ice Coffee Caramel", "", [["",18000]]],
+  ["Ice Coffee Brown Sugar", "", [["",18000]]],
+  ["Ice Coffee Sakura", "", [["",18000]]],
+  ["Kopi Kampung", "Panas", [["",7000]]]]],
+ ["Minuman Lain", [
+  ["Cappuccino", "", P(10000,10000)],
+  ["CapCin", "", P(10000,10000)],
+  ["Kopi Susu Kampung", "", P(10000,12000)],
+  ["Milo", "", P(10000,10000)],
+  ["KopMil", "", P(12000,12000)],
+  ["Kopi Gingseng", "", P(12000,15000)],
+  ["Kopi Mix", "", P(10000,10000)],
+  ["Susu", "", P(8000,10000)],
+  ["Teh Susu", "", P(10000,12000)],
+  ["Tambah Ice Cream (Float)", "Tambahan untuk minuman.", [["",5000]]]]],
+ ["Milkshake", ["Taro","Bubblegum","Strawberry","Red Velvet","Cokelat","Tiramisu","Oreo","Thai Tea","Green Tea","Vanilla","Mocachino"].map(n => ["Milkshake " + n, "", [["",13000]]])],
+ ["Jus Segar", [
+  ...["Alpukat","Mangga","Jagung","Buah Naga","Jeruk","Melon","Sirsak","Tomat","Timun"].map(n => ["Juice " + n, "", [["",15000]]]),
+  ["Naga Sirsak (Nagsir)", "", [["",17000]]]]],
+ ["Tea Series", [
+  ["Teh Es", "", [["",7000]]],
+  ["Teh Panas", "", [["",6000]]],
+  ["Ice Lemon Tea", "", [["",12000]]],
+  ["Lemon Tea Panas", "", [["",10000]]],
+  ["Teh Tarik", "", [["",10000]]]]]
+];
+
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const k = n => (n / 1000) + "K";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/* indeks semua pilihan */
+const OPT = {};
+MENU.forEach(([cat, items], ci) => items.forEach(([nm, ds, ops], ii) => ops.forEach(([o, p], oi) => {
+  const id = ci + "-" + ii + "-" + oi;
+  const label = o ? (nm === "Goreng" || nm === "Mie" ? (nm === "Goreng" ? o + " Goreng" : "Mie " + o) : nm + " (" + o + ")") : nm;
+  OPT[id] = {label, p};
+})));
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("indah-cart") || "{}"); } catch (e) {}
+for (const id in cart) if (!OPT[id] || !(cart[id] > 0)) delete cart[id];
+const save = () => { try { localStorage.setItem("indah-cart", JSON.stringify(cart)); } catch (e) {} };
+
+const $ = id => document.getElementById(id);
+const menuEl = $("menu"), navEl = $("nav");
+
+navEl.innerHTML = MENU.map(([c]) => `<a href="#${slug(c)}">${esc(c)}</a>`).join("");
+
+function title(nm, ops) {
+  if (nm === "Goreng") return ops.map(o => o[0]).join(" / ") + " Goreng";
+  if (nm === "Mie") return "Mie Goreng / Mie Rebus";
+  return nm;
+}
+function priceTxt(ops) {
+  const ps = ops.map(o => o[1]); const lo = Math.min(...ps), hi = Math.max(...ps);
+  return lo === hi ? k(lo) : k(lo) + " – " + k(hi);
+}
+function opHtml(id, o, p, multi) {
+  const q = cart[id] || 0;
+  const lbl = multi ? `${esc(o)}<b>${k(p)}</b>` : (q ? "Tambah" : "+ Tambah");
+  return `<div class="op${q ? " has" : ""}" data-id="${id}">
+    <button class="add" data-a="add" aria-label="Tambah ${esc(OPT[id].label)}">${lbl}</button>
+    ${q ? `<div class="q"><button data-a="min" aria-label="Kurangi">−</button><span>${q}</span><button data-a="add" aria-label="Tambah">+</button></div>` : ""}
+  </div>`;
+}
+function render() {
+  const s = $("cari").value.trim().toLowerCase();
+  let any = false;
+  menuEl.innerHTML = MENU.map(([cat, items], ci) => {
+    const rows = items.map(([nm, ds, ops], ii) => {
+      const t = title(nm, ops);
+      if (s && !(t + " " + ds + " " + cat + " " + ops.map(o => o[0]).join(" ")).toLowerCase().includes(s)) return "";
+      const multi = ops.length > 1;
+      return `<div class="it"><div class="ph" data-d="${ci >= 6 ? 1 : 0}"><img src="${FOLDER_FOTO}${slug(t)}.jpg" alt="${esc(t)}" loading="lazy"></div><div><div class="row"><span class="nm">${esc(t)}</span><span class="pr">${priceTxt(ops)}</span></div>
+        ${ds ? `<div class="ds">${esc(ds)}</div>` : ""}</div>
+        <div class="ops">${ops.map(([o, p], oi) => opHtml(ci + "-" + ii + "-" + oi, o, p, multi)).join("")}</div></div>`;
+    }).join("");
+    if (!rows) return "";
+    any = true;
+    return `<section id="${slug(cat)}"><h2>${esc(cat)}</h2>${rows}</section>`;
+  }).join("") || "";
+  if (!any) menuEl.innerHTML = `<p class="empty">Menu tidak ditemukan.</p>`;
+  bar();
+}
+
+function count() { return Object.values(cart).reduce((a, b) => a + b, 0); }
+function sum() { return Object.entries(cart).reduce((a, [id, q]) => a + OPT[id].p * q, 0); }
+
+function bar() {
+  const n = count();
+  $("buka").disabled = !n;
+  $("jml").textContent = n ? `Lihat pesanan · ${n} item` : "Keranjang kosong";
+  $("ttl").textContent = n ? rp(sum()) : "";
+}
+
+function change(id, d) {
+  cart[id] = (cart[id] || 0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  save();
+}
+
+const ICON = [
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 13h18a9 9 0 0 1-18 0Z"/><path d="M8 9c0-1.5 1-1.5 1-3M12 9c0-1.5 1-1.5 1-3M16 9c0-1.5 1-1.5 1-3"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 7h12l-1.5 13h-9Z"/><path d="M14 7l2-4"/><path d="M6.6 12h10.8"/></svg>'];
+menuEl.addEventListener("error", e => {
+  if (e.target.tagName !== "IMG") return;
+  const ph = e.target.parentNode;
+  ph.innerHTML = ICON[ph.dataset.d];
+  ph.title = "Foto belum tersedia";
+}, true);
+
+menuEl.addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const id = b.closest(".op").dataset.id;
+  change(id, b.dataset.a === "add" ? 1 : -1);
+  const op = b.closest(".op");
+  const it = op.closest(".it");
+  const multi = it.querySelectorAll(".op").length > 1;
+  const [ci, ii, oi] = id.split("-").map(Number);
+  const o = MENU[ci][1][ii][2][oi];
+  op.outerHTML = opHtml(id, o[0], o[1], multi);
+  bar();
+});
+
+/* ===== Keranjang ===== */
+function teks() {
+  const meja = $("meja").value.trim(), nama = $("nama").value.trim(), cat = $("cat").value.trim();
+  const L = [`*Pesanan Baru - ${NAMA_CAFE}*`, `Meja: ${meja || "-"}`];
+  if (nama) L.push(`Nama: ${nama}`);
+  L.push("------------------------------");
+  Object.entries(cart).forEach(([id, q]) => {
+    const o = OPT[id];
+    L.push(`${q}x ${o.label}`, `   @${rp(o.p)} = ${rp(o.p * q)}`);
+  });
+  L.push("------------------------------", `*Total: ${rp(sum())}*`);
+  if (cat) L.push("", `Catatan: ${cat}`);
+  return L.join("\n");
+}
+function link() { $("kirim").href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks())}`; }
+
+function sheet() {
+  const ids = Object.keys(cart);
+  if (!ids.length) { tutup(); return; }
+  $("items").innerHTML = ids.map(id => {
+    const o = OPT[id], q = cart[id];
+    return `<div class="ci" data-id="${id}"><div class="t">${esc(o.label)}<small>${rp(o.p)} · ${rp(o.p * q)}</small></div>
+      <div class="q"><button data-a="min" aria-label="Kurangi">−</button><span>${q}</span><button data-a="add" aria-label="Tambah">+</button></div></div>`;
+  }).join("");
+  $("total").textContent = rp(sum());
+  link();
+}
+function buka() { sheet(); $("sheet").classList.add("open"); document.body.style.overflow = "hidden"; }
+function tutup() { $("sheet").classList.remove("open"); document.body.style.overflow = ""; render(); }
+
+$("buka").addEventListener("click", buka);
+$("tutup").addEventListener("click", tutup);
+$("tutupBg").addEventListener("click", tutup);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("sheet").classList.contains("open")) tutup(); });
+
+$("items").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  change(b.closest(".ci").dataset.id, b.dataset.a === "add" ? 1 : -1);
+  sheet(); bar();
+});
+
+try { $("meja").value = sessionStorage.getItem("indah-meja") || ""; } catch (e) {}
+["meja", "nama", "cat"].forEach(id => $(id).addEventListener("input", () => {
+  if (id === "meja") { $("meja").classList.remove("err"); $("msg").textContent = ""; try { sessionStorage.setItem("indah-meja", $("meja").value); } catch (e) {} }
+  link();
+}));
+
+$("kirim").addEventListener("click", e => {
+  if (!$("meja").value.trim()) {
+    e.preventDefault();
+    $("meja").classList.add("err");
+    $("msg").textContent = "Isi nomor meja dulu ya.";
+    $("meja").focus();
+    return;
+  }
+  link();
+});
+
+$("salin").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(teks()); $("salin").textContent = "Tersalin ✓"; }
+  catch (e) { $("salin").textContent = "Gagal menyalin"; }
+  setTimeout(() => $("salin").textContent = "Salin teks pesanan", 2000);
+});
+$("kosong").addEventListener("click", () => { cart = {}; save(); tutup(); });
+
+/* tandai kategori aktif */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) navEl.querySelectorAll("a").forEach(a => {
+    const on = a.getAttribute("href") === "#" + en.target.id;
+    a.classList.toggle("on", on);
+    if (on) a.scrollIntoView({block: "nearest", inline: "center"});
+  });
+}), {rootMargin: "-70px 0px -70% 0px"});
+const watch = () => { io.disconnect(); menuEl.querySelectorAll("section").forEach(s => io.observe(s)); };
+
+$("cari").addEventListener("input", () => { render(); watch(); });
+render(); watch();
+}
+</script>
+</body>
+</html>
